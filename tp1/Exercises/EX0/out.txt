@@ -1,0 +1,10 @@
+DES: 4 8 1 
+RESTA: 3 7 
+DES: 2 4 
+RESTA: 1 3 
+DES: 1 3 5 
+RESTA: 
+DES: 
+RESTA: 2 4 6 
+DES: 10 20 30 40 50 
+RESTA: 
