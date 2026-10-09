@@ -144,13 +144,13 @@ int main(){
                 //Crescer array filtrado dinamicamente por dobra
                 if(n+2>allocLim){
                     allocLim *= 2;
-                    vFiltered = realloc(vFiltered, sizeof(Veiculo)*allocLim);
+            vSwap        vFiltered = realloc(vFiltered, sizeof(Veiculo)*allocLim);
                 }
                 n++;
             }
         }
     }
-    //Algoritmom selection sort
+    //Algoritmo selection sort
     for(int i = 0; i < n-1; i++){
         int min_i = i;
         char filtJ[32], filtMin[32]; //Buffer para nomes de modelos
