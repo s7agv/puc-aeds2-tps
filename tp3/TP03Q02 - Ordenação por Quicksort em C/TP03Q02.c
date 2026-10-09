@@ -145,27 +145,6 @@ Veiculo* lerCsv(char fp[], int *n){
 }
 
 //Algoritmo quicksort
-void quicksortMar(int lh, int rh, Veiculo* arr){
-    int i = lh, j = rh;
-    char piv[32];
-    lower(arr[(lh + rh)/2].marca, piv);
-    while(i <= j){
-        char filtI[32], filtJ[32]; //Buffer
-        lower(arr[i].marca, filtI);
-        lower(arr[j].marca, filtJ);
-        for(; strcmp(filtI, piv) < 0; i++, lower(arr[i].marca, filtI));
-        for(; strcmp(filtJ, piv) > 0; j--, lower(arr[j].marca, filtJ));
-        if(i <= j){
-            vSwap(&arr[i], &arr[j]);
-            i++;
-            j--;
-        }
-    }
-    if(lh < j) quicksortMar(lh, j, arr);
-    if(i < rh) quicksortMar(i, rh, arr);
-}
-
-//Algoritmo quicksort
 void quicksort(int lh, int rh, Veiculo* arr){
     int i = lh, j = rh;
     double piv = arr[(lh + rh)/2].consumoEstrada;
@@ -212,23 +191,8 @@ int main(){
             }
         }
     }
-    /*
-    //Algoritmom selection sort
-    for(int i = 0; i < n-1; i++){
-        int min_i = i;
-        char filtJ[32], filtMin[32]; //Buffer para nomes de modelos
-        lower(vFiltered[min_i].modelo, filtMin);
-        for(int j = i+1; j < n; j++){
-            //Copiar para buffer e converter para minusculo para ordenacao lexicografica
-            lower(vFiltered[j].modelo, filtJ);
-            if(strcmp(filtJ, filtMin) < 0){
-                min_i = j;
-                lower(vFiltered[min_i].modelo, filtMin);
-            }
-        }
-        vSwap(&vFiltered[i], &vFiltered[min_i]);
-    }
-    */
+    
+    //Algoritmom quick sort
     quicksort(0, n-1, vFiltered);
     
 
