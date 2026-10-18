@@ -24,6 +24,7 @@ void lower(char *p, char *res){ //Metodo para alterar uma string para ser toda m
         p++;
         res++;
     }
+    *res = '\0';
 }
 
 
@@ -144,18 +145,19 @@ int main(){
                 //Crescer array filtrado dinamicamente por dobra
                 if(n+2>allocLim){
                     allocLim *= 2;
-            vSwap        vFiltered = realloc(vFiltered, sizeof(Veiculo)*allocLim);
+                    vFiltered = realloc(vFiltered, sizeof(Veiculo)*allocLim);
                 }
                 n++;
             }
         }
     }
-    //Algoritmo selection sort
+    //Algoritmom selection sort
     for(int i = 0; i < n-1; i++){
         int min_i = i;
-        char filtJ[32], filtMin[32]; //Buffer para nomes de modelos
+        char filtMin[32]; //Buffer para nomes de modelos
         lower(vFiltered[min_i].modelo, filtMin);
         for(int j = i+1; j < n; j++){
+            char filtJ[32];
             //Copiar para buffer e converter para minusculo para ordenacao lexicografica
             lower(vFiltered[j].modelo, filtJ);
             if(strcmp(filtJ, filtMin) < 0){
