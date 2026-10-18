@@ -124,7 +124,6 @@ void vSwap(Veiculo *a, Veiculo *b){
     *b = tmp;
 }
 
-
 //Le o CSV e printa um ponteiro/vetor de veiculos
 Veiculo* lerCsv(char fp[], int *n){
     Veiculo *res = malloc((*n)*sizeof(Veiculo));
@@ -144,37 +143,38 @@ Veiculo* lerCsv(char fp[], int *n){
     return res;
 }
 
+
+//Compara carros pelo criterio do enunciado, igual strcmp
+int carCmp(Veiculo *x, Veiculo *y){
+    int res;
+    if(x->consumoEstrada < y->consumoEstrada) res = -1;
+    else if(x->consumoEstrada > y->consumoEstrada) res = 1;
+    else {
+        char lowX[32], lowY[32];
+        lower(x->marca, lowX);
+        lower(y->marca, lowY);
+        res = strcmp(lowX, lowY);
+    }
+    return res;
+}
 //Algoritmo quicksort
 void quicksort(int lh, int rh, Veiculo* arr){
-    int i = lh, j = rh;
-    int mid = (lh + rh)/2;
-    int pivIn;
-    if((arr[lh].consumoEstrada <= arr[mid].consumoEstrada && arr[mid].consumoEstrada <= arr[rh].consumoEstrada)||(arr[rh].consumoEstrada <= arr[mid].consumoEstrada && arr[mid].consumoEstrada <= arr[lh].consumoEstrada)){
+    int i = lh, j = rh, mid = (lh + rh)/2, pivIn;
+    //Achar carro mediano avaliando consumo estrada e marca juntos
+    int cmp0 = carCmp(&arr[lh], &arr[mid]), cmp1 = carCmp(&arr[mid], &arr[rh]), //Fiz isso so pra vcs nao reclamarem q eu tenho um linha com 450 colunas
+        cmp2 = carCmp(&arr[rh], &arr[mid]), cmp3 = carCmp(&arr[mid], &arr[lh]),
+        cmp4 = carCmp(&arr[lh], &arr[rh]), cmp5 = carCmp(&arr[rh], &arr[lh]);
+    if((cmp0 <= 0 && cmp1 <= 0)||(cmp2 <= 0 && cmp3 <= 0)) pivIn = mid;
+    else if((cmp3 <= 0 && cmp4 <= 0)||(cmp5 <= 0 && cmp0 <= 0)) pivIn = lh;
+    else if((cmp1 <= 0 && cmp5 <= 0)||(cmp4 <= 0 && cmp2 <= 0)) pivIn = rh;
+    if(pivIn != mid){ //Colocar mediano no meio
+        vSwap(&arr[pivIn], &arr[mid]);
         pivIn = mid;
-    } else if((arr[mid].consumoEstrada <= arr[lh].consumoEstrada && arr[lh].consumoEstrada <= arr[rh].consumoEstrada)||(arr[rh].consumoEstrada <= arr[lh].consumoEstrada && arr[lh].consumoEstrada <= arr[mid].consumoEstrada)){
-        pivIn = lh;
-    } else if((arr[mid].consumoEstrada <= arr[rh].consumoEstrada && arr[rh].consumoEstrada <= arr[lh].consumoEstrada)||(arr[lh].consumoEstrada <= arr[rh].consumoEstrada && arr[rh].consumoEstrada <= arr[mid].consumoEstrada)){
-        pivIn = rh;
     }
-    double piv = arr[pivIn].consumoEstrada;
-    char pivMar[32];
-    lower(arr[pivIn].marca, pivMar);
+    Veiculo piv = arr[mid];
     while(i <= j){
-        char filtI[32], filtJ[32];
-        lower(arr[i].marca, filtI);
-        lower(arr[j].marca, filtJ);
-        while(arr[i].consumoEstrada < piv || (arr[i].consumoEstrada == piv && strcmp(filtI, pivMar) <= 0)){
-            if(strcmp(filtI, pivMar) < 0){
-                i++;
-                lower(arr[i].marca, filtI);
-            }
-        }
-        while(arr[j].consumoEstrada > piv || (arr[j].consumoEstrada == piv && strcmp(filtJ, pivMar) >= 0)){
-            if(strcmp(filtJ, pivMar) > 0){
-                j--;
-                lower(arr[j].marca, filtJ);
-            }
-        }
+        while(carCmp(&arr[i], &piv) < 0) i++;
+        while(carCmp(&arr[j], &piv) > 0) j--;
         if(i <= j){
             vSwap(&arr[i], &arr[j]);
             i++;
@@ -208,7 +208,6 @@ int main(){
     //Algoritmom quick sort
     quicksort(0, n-1, vFiltered);
     
-
     //Printar
     for(int i = 0; i < n; i++){
         char out[256];
