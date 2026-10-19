@@ -120,7 +120,7 @@ class LeitorCsv {
         int lineCt = 0;
         //Counter de linhas de entrada
         try(BufferedReader brCt = new BufferedReader(new FileReader(fp))){
-            for(String line; (line = brCt.readLine()) != null; lineCt++);
+            for(; brCt.readLine() != null; lineCt++);
         } catch (Exception e){ throw new Exception("ERROR COUNTING FILE LINES: " + e); }
         Veiculo[] res = new Veiculo[lineCt-1]; //lineCt-1 para pular a primeira linha de cabecalho
         //Preencher vetor de saida
