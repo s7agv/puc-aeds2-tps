@@ -66,6 +66,25 @@ class BST {
         if(root != null) System.out.print(root.val + " ");
         return (root == null)?false:(root.val == v)?true:(v < root.val)?searchHelper(root.left, v):searchHelper(root.right, v);
     }
+    int max = 0;
+    private int heightCtHelper(Node root, int ct){
+        if(root != null){
+            heightCtHelper(root.left, ct+1);
+            heightCtHelper(root.right, ct+1);
+            if(ct > max){
+                max = ct;
+            }
+            //System.out.println(root.val + " / " + ct);
+            //return max;
+        }
+        return max;
+    }
+    public void heightCt(){
+        if(root != null){
+            int height = heightCtHelper(root, 0);
+            System.out.println("Height: " + height);
+        } else System.out.println("V");
+    }
 }
 
 public class BSTEx {
@@ -90,6 +109,9 @@ public class BSTEx {
                     break;
                 case "P":
                     System.out.println((bst.search(Integer.parseInt(splin[1])))?"S":"N");
+                    break;
+                case "H":
+                    bst.heightCt();
                     break;
             }
         }
