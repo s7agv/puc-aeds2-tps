@@ -66,23 +66,49 @@ class BST {
         if(root != null) System.out.print(root.val + " ");
         return (root == null)?false:(root.val == v)?true:(v < root.val)?searchHelper(root.left, v):searchHelper(root.right, v);
     }
-    int max = 0;
+    int hMax = 0;
     private int heightCtHelper(Node root, int ct){
         if(root != null){
             heightCtHelper(root.left, ct+1);
             heightCtHelper(root.right, ct+1);
-            if(ct > max){
-                max = ct;
-            }
-            //System.out.println(root.val + " / " + ct);
-            //return max;
+            if(ct > hMax) hMax = ct;
         }
-        return max;
+        return hMax;
     }
     public void heightCt(){
         if(root != null){
             int height = heightCtHelper(root, 0);
             System.out.println("Height: " + height);
+        } else System.out.println("V");
+    }
+    int nCt = 0;
+    private int nodeCtHelper(Node root){
+        if(root != null){
+            nodeCtHelper(root.left);
+            nodeCtHelper(root.right);
+            nCt++;
+        }
+        return nCt;
+    }
+    public void nodeCt(){
+        if(root != null){
+            System.out.println("Node count: " + nodeCtHelper(root));
+        } else System.out.println("V");
+    }
+    int leafCt = 0;
+    private int leafCtHelper(Node root){
+        if(root != null){
+            leafCtHelper(root.left);
+            leafCtHelper(root.right);
+            if(root.left == null && root.right == null){
+                leafCt++;
+            }
+        }
+        return leafCt;
+    }
+    public void leafCt(){
+        if(root != null){
+            System.out.println("Node count: " + leafCtHelper(root));
         } else System.out.println("V");
     }
 }
@@ -112,6 +138,12 @@ public class BSTEx {
                     break;
                 case "H":
                     bst.heightCt();
+                    break;
+                case "N":
+                    bst.nodeCt();
+                    break;
+                case "L":
+                    bst.leafCt();
                     break;
             }
         }
